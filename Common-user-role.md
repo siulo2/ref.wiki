@@ -38,11 +38,19 @@ public class OfferLetterController : ControllerBase
     ...
   }
 
-  [Authorize(Roles="admin,student")]
+  [Authorize(Roles="admin,dept")]
   public OfferLetter ViewOfferLetter(int id)
   {
     ...
   }
+
+  [Authorize]
+  public OfferLetter DowloadOfferLetter(int id)
+  {
+    // any authenticated user could do, 
+    // e.g. undefined EIDs, e.g. a student
+  }
+
 }  
 ```
 
