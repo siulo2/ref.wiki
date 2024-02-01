@@ -24,5 +24,25 @@ admission.offerletter|	lmshek	|admin
 admission.offerletter|	cwleung33|	admin
 admission.offerletter|	siulo2	|dept
 
+# C# code
+An API controller could use built-in Authorize attribute on a method:
 
+```C#
+[ApiController]
+[Route("[controller]")]
+public class OfferLetterController : ControllerBase
+{
+  [Authorize(Roles="admin")]
+  public IEnumerable<OfferLetter> GetOfferLetters()
+  {
+    ...
+  }
+
+  [Authorize(Roles="admin,student")]
+  public OfferLetter ViewOfferLetter(int id)
+  {
+    ...
+  }
+}  
+```
 
