@@ -24,6 +24,24 @@ admission.offerletter|	lmshek	|admin
 admission.offerletter|	cwleung33|	admin
 admission.offerletter|	siulo2	|dept
 
+# DotNet custom role provider
+- Reference here [link](https://stackoverflow.com/questions/41940905/asp-net-mvc-how-to-create-a-custom-role-provider)
+
+the key is
+```xml
+<system.web>
+    ...
+    <authentication mode="Windows" />        
+    <roleManager enabled="true" defaultProvider="AppRoleProvider">
+      <providers>
+        <clear/>
+        <add name="AppRoleProvider" type="Security.Models.Security.AppRoleProvider" connectionStringName = "UserContext"/>
+      </providers>
+      ...
+    </roleManager>
+  </system.web>
+```
+
 # C# code
 An API controller could use built-in Authorize attribute on a method:
 
